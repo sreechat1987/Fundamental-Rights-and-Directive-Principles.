@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundamental Rights vs. Directive Principles of State Policy</title>
+  <style>
+    /* CSS custom variables for consistent design language */
+    :root {
+      --primary-blue: #1e3a8a;
+      --primary-blue-light: #eff6ff;
+      --primary-blue-border: #bfdbfe;
+      --primary-emerald: #064e3b;
+      --primary-emerald-light: #ecfdf5;
+      --primary-emerald-border: #a7f3d0;
+      --accent-gold: #b45309;
+      --accent-gold-light: #fffbeb;
+      --accent-gold-border: #fde68a;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --bg-page: #f9fafb;
+      --bg-card: #ffffff;
+      --border-color: #e5e7eb;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition: all 0.25s ease;
+      --max-width: 1100px;
+    }
+
+    /* Reset and base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    /* Core Layout Container */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Header styling */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Grid layout for introduction */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .intro-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border-top: 5px solid transparent;
+      transition: var(--transition);
+    }
+
+    .intro-card.fr {
+      border-top-color: var(--primary-blue);
+    }
+
+    .intro-card.dpsp {
+      border-top-color: var(--primary-emerald);
+    }
+
+    .intro-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .intro-card.fr h2 {
+      color: var(--primary-blue);
+    }
+
+    .intro-card.dpsp h2 {
+      color: var(--primary-emerald);
+    }
+
+    /* Primary Comparative Content Styling */
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      padding: 1.75rem;
+      color: #ffffff;
+    }
+
+    .section-card.fr-detail .card-header {
+      background-color: var(--primary-blue);
+    }
+
+    .section-card.dpsp-detail .card-header {
+      background-color: var(--primary-emerald);
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 1.75rem;
+      flex-grow: 1;
+    }
+
+    .list-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 1rem 0 0.5rem 0;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .article-list {
+      list-style-type: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .article-list li {
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-card.fr-detail .article-list li {
+      background-color: var(--primary-blue-light);
+      border-color: var(--primary-blue-border);
+    }
+
+    .section-card.dpsp-detail .article-list li {
+      background-color: var(--primary-emerald-light);
+      border-color: var(--primary-emerald-border);
+    }
+
+    .article-list li strong {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Interactive Simulation Elements within the cards */
+    .interactive-simulation {
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+      border: 1px dashed var(--border-color);
+    }
+
+    .sim-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .sim-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .fr-btn {
+      background-color: var(--primary-blue);
+      color: white;
+    }
+
+    .fr-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .dpsp-btn {
+      background-color: var(--primary-emerald);
+      color: white;
+    }
+
+    .dpsp-btn:hover {
+      background-color: #047857;
+    }
+
+    .sim-result {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    /* Comparison Table Section */
+    .comparison-section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.75rem;
+      color: var(--primary-blue);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    th.fr-th {
+      background-color: var(--primary-blue-light);
+      color: var(--primary-blue);
+    }
+
+    th.dpsp-th {
+      background-color: var(--primary-emerald-light);
+      color: var(--primary-emerald);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #fafafa;
+    }
+
+    /* Analogy Section with Switcher */
+    .analogy-section {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      margin-bottom: 4rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .analogy-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .analogy-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      background: var(--bg-page);
+      padding: 0.4rem;
+      border-radius: var(--radius-md);
+      max-width: max-content;
+      margin-inline: auto;
+    }
+
+    .switch-btn {
+      padding: 0.6rem 1.5rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      color: var(--text-muted);
+    }
+
+    .switch-btn.active.fr-switch {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    .switch-btn.active.dpsp-switch {
+      background-color: var(--primary-emerald);
+      color: #ffffff;
+    }
+
+    .analogy-card {
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .analogy-card.active {
+      display: block;
+    }
+
+    .analogy-accent-box {
+      border-left: 4px solid;
+      padding-left: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .analogy-accent-box.fr {
+      border-color: var(--primary-blue);
+      background-color: var(--primary-blue-light);
+      padding: 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .analogy-accent-box.dpsp {
+      border-color: var(--primary-emerald);
+      background-color: var(--primary-emerald-light);
+      padding: 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* Perspective Section */
+    .perspective-section {
+      background-color: var(--accent-gold-light);
+      border: 1px solid var(--accent-gold-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .perspective-section h3 {
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .perspective-section p {
+      margin-bottom: 1rem;
+    }
+
+    .perspective-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer styling */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+      header {
+        margin-bottom: 2rem;
+      }
+      .main-grid {
+        gap: 1.5rem;
+      }
+      .analogy-section {
+        padding: 1.5rem 1rem;
+      }
+      .analogy-switcher {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .switch-btn {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- HEADER -->
+    <header>
+      <h1>Constitutional Pillars of India</h1>
+      <p class="subtitle">An educational resource detailing the interactive relationship between Fundamental Rights and the Directive Principles of State Policy.</p>
+    </header>
+
+    <!-- QUICK DEFINITION INTRO CARDS -->
+    <div class="intro-grid">
+      <div class="intro-card fr">
+        <h2>
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          Fundamental Rights
+        </h2>
+        <p>These represent core, fundamental protections that the State cannot normally take away from you as an individual.</p>
+      </div>
+      <div class="intro-card dpsp">
+        <h2>
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
+          Directive Principles
+        </h2>
+        <p>These act as systemic goals and instructions that the State should actively work toward to benefit society at large.</p>
+      </div>
+    </div>
+
+    <!-- MAIN TWO COLUMN DETAILED OVERVIEW -->
+    <main class="main-grid">
+      
+      <!-- COLUMN 1: FUNDAMENTAL RIGHTS -->
+      <section class="section-card fr-detail">
+        <div class="card-header">
+          <div class="card-meta">Part III • Articles 12–35</div>
+          <h3>1. Fundamental Rights</h3>
+        </div>
+        <div class="card-body">
+          <p>Fundamental Rights guarantee individual freedoms and equalities. If the government violates a Fundamental Right, individuals generally possess the legal standing to approach the courts directly for a judicial remedy.</p>
+          
+          <div class="list-heading">Key Constitutional Articles</div>
+          <ul class="article-list">
+            <li><strong>Article 14</strong> <span>Equality before law</span></li>
+            <li><strong>Article 15</strong> <span>Prohibition of discrimination</span></li>
+            <li><strong>Article 19</strong> <span>Certain freedoms</span></li>
+            <li><strong>Article 21</strong> <span>Protection of life and personal liberty</span></li>
+            <li><strong>Article 25</strong> <span>Freedom of conscience and religion</span></li>
+          </ul>
+
+          <!-- Interactive Action Simulation -->
+          <div class="interactive-simulation">
+            <div class="sim-title">Interactive Scenario</div>
+            <p style="font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--text-muted);">
+              Suppose the Government passes a legislation that directly violates your Article 14 right to equality.
+            </p>
+            <button class="sim-btn fr-btn" onclick="simulateViolation('fr')">Challenge Law in Court</button>
+            <div id="fr-sim-result" class="sim-result" style="background-color: var(--primary-blue-light); border: 1px solid var(--primary-blue-border); color: var(--primary-blue);">
+              <strong>Judicial Remedy Active:</strong> Because this is a Part III Fundamental Right, the courts have power to review and strike down the law if it is found to violate Article 14.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: DIRECTIVE PRINCIPLES -->
+      <section class="section-card dpsp-detail">
+        <div class="card-header">
+          <div class="card-meta">Part IV • Articles 36–51</div>
+          <h3>2. Directive Principles of State Policy</h3>
+        </div>
+        <div class="card-body">
+          <p>DPSPs function as high-level guidelines. They serve as programmatic goals for governing administrations to facilitate the establishment of an equitable, just, and welfare-oriented society.</p>
+          
+          <div class="list-heading">Key Constitutional Articles</div>
+          <ul class="article-list">
+            <li><strong>Article 38</strong> <span>Social, economic, political justice</span></li>
+            <li><strong>Article 39</strong> <span>Adequate livelihood, equal pay</span></li>
+            <li><strong>Article 44</strong> <span>Endeavour for Uniform Civil Code</span></li>
+            <li><strong>Article 45</strong> <span>Early childhood care & education</span></li>
+            <li><strong>Article 48A</strong> <span>Protection of environment</span></li>
+          </ul>
+
+          <!-- Interactive Action Simulation -->
+          <div class="interactive-simulation">
+            <div class="sim-title">Interactive Scenario</div>
+            <p style="font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--text-muted);">
+              Suppose a citizen files a lawsuit because the State has not yet established a Uniform Civil Code (Article 44).
+            </p>
+            <button class="sim-btn dpsp-btn" onclick="simulateViolation('dpsp')">Enforce DPSP in Court</button>
+            <div id="dpsp-sim-result" class="sim-result" style="background-color: var(--primary-emerald-light); border: 1px solid var(--primary-emerald-border); color: var(--primary-emerald);">
+              <strong>Article 37 Clause:</strong> DPSPs are not directly enforceable by courts. While they are fundamental to governance, an individual cannot legally compel immediate implementation via a court order.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MATRIX COMPARISON TABLE -->
+    <section class="comparison-section">
+      <h2 class="section-title">The Simplest Comparison</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="fr-th">Fundamental Rights</th>
+              <th class="dpsp-th">Directive Principles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Target</strong></td>
+              <td>Rights of individuals</td>
+              <td>Goals for the government</td>
+            </tr>
+            <tr>
+              <td><strong>Constitution Location</strong></td>
+              <td>Part III</td>
+              <td>Part IV</td>
+            </tr>
+            <tr>
+              <td><strong>Article Spectrum</strong></td>
+              <td>Articles 12–35</td>
+              <td>Articles 36–51</td>
+            </tr>
+            <tr>
+              <td><strong>Enforceability</strong></td>
+              <td>Generally enforceable in court</td>
+              <td>Not directly enforceable in court</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Objective</strong></td>
+              <td>Protect individual liberty &amp; equality</td>
+              <td>Promote social &amp; economic welfare</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Example</strong></td>
+              <td>Article 21 (Life &amp; Liberty)</td>
+              <td>Article 44 (Uniform Civil Code)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ANALOGY SECTION -->
+    <section class="analogy-section">
+      <div class="analogy-header">
+        <h2 style="color: var(--primary-blue); font-size: 1.75rem;">A Simple Analogy</h2>
+        <p class="subtitle">Compare the dynamic of the State to the inner operations of a school management system.</p>
+      </div>
+
+      <div class="analogy-switcher">
+        <button class="switch-btn active fr-switch" onclick="switchAnalogy('fr')">Fundamental Rights</button>
+        <button class="switch-btn dpsp-switch" onclick="switchAnalogy('dpsp')">Directive Principles</button>
+      </div>
+
+      <!-- School Rules Analogy Content -->
+      <div id="fr-analogy" class="analogy-card active">
+        <h3 style="color: var(--primary-blue); margin-bottom: 0.5rem;">The Student Code of Conduct</h3>
+        <p>Imagine a school administration implementing rulebooks for students.</p>
+        <div class="analogy-accent-box fr">
+          <p><strong>The School Rules state:</strong> <em>"Every student has the right to be treated equally."</em></p>
+          <p style="margin-top: 0.5rem; font-size: 0.95rem;"><strong>Result:</strong> If the school discriminates against you, you have a direct right to complain to the administration and demand immediate corrective action.</p>
+        </div>
+      </div>
+
+      <!-- School Objectives Analogy Content -->
+      <div id="dpsp-analogy" class="analogy-card">
+        <h3 style="color: var(--primary-emerald); margin-bottom: 0.5rem;">Developmental Objectives</h3>
+        <p>Imagine a school administration listing long-term goals for institutional growth.</p>
+        <div class="analogy-accent-box dpsp">
+          <p><strong>The School Objectives state:</strong> <em>"We should eventually provide good food, better classrooms, scholarships, healthcare, and facilities for all students."</em></p>
+          <p style="margin-top: 0.5rem; font-size: 0.95rem;"><strong>Result:</strong> These are positive goals the management works toward over time, but you generally cannot take legal action simply because the school has not yet achieved every objective.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY PERSPECTIVE SECTION -->
+    <section class="perspective-section">
+      <h3>
+        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        One Very Important Point
+      </h3>
+      <p>
+        It is a common misconception to categorize <strong>Fundamental Rights as important</strong> and <strong>Directive Principles as unimportant</strong>. This view is fundamentally incorrect.
+      </p>
+      <p>
+        The Constitution explicitly states that DPSPs are <strong>fundamental in the governance of the country</strong>. The core framework intends for India to maintain a dynamic harmony between individual liberty and collective social/economic justice.
+      </p>
+      <p>
+        This relationship applies directly to topics such as <strong>Article 44 (Uniform Civil Code)</strong>. Because Article 44 is categorized under Directive Principles rather than Fundamental Rights, individuals cannot simply approach courts to declare their individual rights violated due to the absence of a Uniform Civil Code. The constitutional framework relies on an ongoing balance, with courts continuously examining how these two parts interact.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Constitutional Education Series • Designed for clarity and accessibility</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // JS Interaction logic for simulating violations
+    function simulateViolation(type) {
+      // Hide both results first to reset animation on click
+      document.getElementById('fr-sim-result').style.display = 'none';
+      document.getElementById('dpsp-sim-result').style.display = 'none';
+      
+      // Delay display slightly to trigger CSS animation
+      setTimeout(() => {
+        if (type === 'fr') {
+          document.getElementById('fr-sim-result').style.display = 'block';
+        } else if (type === 'dpsp') {
+          document.getElementById('dpsp-sim-result').style.display = 'block';
+        }
+      }, 50);
+    }
+
+    // JS Switcher for the school analogy presentation
+    function switchAnalogy(type) {
+      const buttons = document.querySelectorAll('.switch-btn');
+      const cards = document.querySelectorAll('.analogy-card');
+      
+      // Reset active states for buttons
+      buttons.forEach(btn => btn.classList.remove('active'));
+      // Reset active states for cards
+      cards.forEach(card => card.classList.remove('active'));
+
+      if (type === 'fr') {
+        document.querySelector('.fr-switch').classList.add('active');
+        document.getElementById('fr-analogy').classList.add('active');
+      } else if (type === 'dpsp') {
+        document.querySelector('.dpsp-switch').classList.add('active');
+        document.getElementById('dpsp-analogy').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
